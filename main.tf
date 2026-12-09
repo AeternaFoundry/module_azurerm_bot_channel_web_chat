@@ -14,5 +14,15 @@ resource "azurerm_bot_channel_web_chat" "bot_channel_web_chats" {
       user_upload_enabled         = site.value.user_upload_enabled
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

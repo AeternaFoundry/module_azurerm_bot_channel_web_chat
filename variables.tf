@@ -11,6 +11,11 @@ Optional:
         - name (required)
         - storage_enabled (optional)
         - user_upload_enabled (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -23,6 +28,12 @@ EOT
       storage_enabled             = optional(bool)
       user_upload_enabled         = optional(bool)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
